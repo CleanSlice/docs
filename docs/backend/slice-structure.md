@@ -20,8 +20,12 @@ slices/user/
 │   ├── user.gateway.ts        # Abstract gateway (contract)
 │   └── user.service.ts        # Business logic (optional)
 ├── data/
-│   ├── user.gateway.ts        # Concrete gateway (Prisma implementation)
-│   └── user.mapper.ts         # Data transformation
+│   ├── user.gateway.ts        # Concrete gateway (Prisma implementation), flat
+│   ├── user.mapper.ts         # Data transformation, flat
+│   └── repositories/          # Optional: self-contained adapters, one folder each
+│       └── {name}/
+│           ├── {name}.repository.ts
+│           └── {name}.types.ts
 └── dtos/
     ├── index.ts               # Barrel exports
     ├── user.dto.ts            # Response DTO
@@ -36,7 +40,7 @@ slices/user/
 |---|---|---|---|
 | Presentation | root (`*.controller.ts`) | Controllers, guards | domain/ and dtos/ |
 | Domain | `domain/` | Types, gateway interfaces, services | Nothing external |
-| Data | `data/` | Gateway implementations, mappers | domain/ and Prisma |
+| Data | `data/` | Gateway implementation, mapper, `repositories/{name}/` adapters | domain/, Prisma, SDKs (repositories import no domain/) |
 | DTOs | `dtos/` | Request/response DTOs | domain/ types |
 
 The dependency direction is strict: **data/ depends on domain/**, but **domain/ depends on nothing outside itself**. This is dependency inversion in action.
