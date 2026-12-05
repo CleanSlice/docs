@@ -55,7 +55,7 @@ export interface ITool {
 export const TOOL_REPOSITORIES = Symbol('TOOL_REPOSITORIES');
 ```
 
-```typescript [data/repositories/calculatorTool.repository.ts]
+```typescript [data/repositories/calculatorTool/calculatorTool.repository.ts]
 import { Injectable } from '@nestjs/common';
 
 // Self-contained: imports nothing from the slice's domain. Its own fields, its own types.

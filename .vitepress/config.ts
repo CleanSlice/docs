@@ -87,6 +87,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             { text: 'Services', link: '/backend/services' },
             { text: 'Types', link: '/backend/types' },
             { text: 'Error Handling', link: '/backend/error-handling' },
+            { text: 'Refactoring', link: '/backend/refactoring' },
           ],
         },
       ],
